@@ -45,7 +45,7 @@ function buildEarth(renderer, small, sun) {
         float d=smoothstep(-0.12,0.35,ndl);
         vec3 lit=day*(0.22+0.95*max(ndl,0.0));
         vec3 h=normalize(normalize(sunDir)+vV); float s=pow(max(dot(n,h),0.0),140.0)*spec*0.6;
-        lit+=vec3(1.0,0.93,0.8)*s;
+        
         vec3 dark=day*0.06+night*vec3(1.5,1.05,0.55);
         vec3 col=mix(dark,lit,d);
         float fr=pow(1.0-max(dot(n,vV),0.0),3.0);
@@ -278,7 +278,9 @@ export function createAtlas({ canvas, labelsEl, onSelect }) {
       pv.copy(mk.dir).multiplyScalar(1.02).applyQuaternion(group.quaternion).project(camera);
       const vis = facing(mk);
       el.style.opacity = vis ? 1 : 0; el.style.pointerEvents = vis ? 'auto' : 'none'; el.tabIndex = vis ? 0 : -1;
-      el.style.transform = `translate(${(pv.x * .5 + .5) * w}px, ${(-pv.y * .5 + .5) * h}px)`;
+      let lx = (pv.x * .5 + .5) * w; const ly = (-pv.y * .5 + .5) * h, lw = el.offsetWidth || 90;
+      if (lx + 14 + lw > w - 8) lx -= lw + 28; // flip to the left side so labels stay inside the frame
+      el.style.transform = `translate(${Math.max(4, lx)}px, ${ly}px)`;
     });
   }
   requestAnimationFrame(frame);
