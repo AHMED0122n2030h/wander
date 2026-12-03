@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WANDER | The world is yours to feel.</title>
+<meta name="description" content="WANDER is a fictional luxury travel house. An interactive travel documentary and digital concierge. All prices and journeys are illustrative.">
+<meta name="theme-color" content="#071B28">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23071B28%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2722%27 text-anchor=%27middle%27 fill=%27%23C99C63%27 font-family=%27serif%27%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/images/hero.jpg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="is-intro">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- CURSOR -->
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+<!-- INTRO: ENTER THE WORLD -->
+<section id="intro" class="intro" aria-label="Opening: enter the world">
+  <canvas id="intro-canvas" aria-hidden="true"></canvas>
+  <div class="intro__vignette" aria-hidden="true"></div>
+  <div class="intro__ui">
+    <p class="intro__meta intro__meta--tl">N 30.0444° &nbsp; E 31.2357°<br><span>Tracking origin</span></p>
+    <p class="intro__meta intro__meta--tr"><span id="intro-count">000</span>%<br><span>Loading the world</span></p>
+    <div class="intro__center">
+      <p class="intro__kicker">A travel house, in motion</p>
+      <h1 class="intro__logo" aria-label="Wander"><span>W</span><span>A</span><span>N</span><span>D</span><span>E</span><span>R</span></h1>
+      <button class="btn btn--ghost intro__enter" id="intro-enter" type="button" data-magnetic>Enter the world</button>
+    </div>
+    <button class="intro__skip" id="intro-skip" type="button">Skip intro</button>
+  </div>
+  <div class="intro__flash" aria-hidden="true"></div>
+</section>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <a class="logo" href="#top" aria-label="Wander, home">WANDER</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#discover" data-nav>Discover</a>
+    <a href="#destinations" data-nav>Destinations</a>
+    <a href="#experiences" data-nav>Experiences</a>
+    <a href="#story" data-nav>Our Story</a>
+    <a href="#journal" data-nav>Journal</a>
+    <a href="#plan" class="nav__cta" data-nav data-magnetic>Plan Your Journey</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<!-- MOBILE / FULLSCREEN MENU -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__bg"></div>
+  <nav class="menu__nav" aria-label="Menu">
+    <a href="#discover" data-nav><i>01</i><span>Discover</span></a>
+    <a href="#destinations" data-nav><i>02</i><span>Destinations</span></a>
+    <a href="#experiences" data-nav><i>03</i><span>Experiences</span></a>
+    <a href="#story" data-nav><i>04</i><span>Our Story</span></a>
+    <a href="#journal" data-nav><i>05</i><span>Journal</span></a>
+    <a href="#plan" data-nav><i>06</i><span>Plan Your Journey</span></a>
+  </nav>
+  <p class="menu__foot">wander.example &nbsp;/&nbsp; a fictional travel house &nbsp;/&nbsp; illustrative content</p>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero__media" aria-hidden="true">
+    <div class="hero__layer hero__layer--img"><img src="assets/images/hero.jpg" alt="" width="1920" height="1280" fetchpriority="high"></div>
+    <div class="hero__layer hero__layer--haze"></div>
+    <div class="hero__layer hero__layer--grade"></div>
+  </div>
+  <div class="hero__content">
+    <p class="hero__eyebrow"><span class="rule"></span> Santorini, Greece &nbsp;·&nbsp; 18:42 golden hour</p>
+    <h2 class="hero__title" aria-label="Somewhere, Beyond Ordinary.">
+      <span class="line"><span class="line__in">Somewhere,</span></span>
+      <span class="line"><span class="line__in"><em>Beyond</em> Ordinary.</span></span>
+    </h2>
+    <p class="hero__copy">Discover extraordinary places, meaningful journeys, and experiences worth remembering.</p>
+    <div class="hero__cta">
+      <a class="btn btn--gold" href="#destinations" data-magnetic>Explore the world</a>
+      <a class="btn btn--ghost" href="#plan" data-magnetic>Plan your journey</a>
+    </div>
+  </div>
+  <aside class="hero__meta" aria-label="Location metadata">
+    <dl>
+      <div><dt>Coordinates</dt><dd>36.4618° N, 25.3753° E</dd></div>
+      <div><dt>Season</dt><dd>May to October</dd></div>
+      <div><dt>Light</dt><dd>Low sun, warm stone, deep blue</dd></div>
+    </dl>
+  </aside>
+  <a class="scroll-ind" href="#discover" aria-label="Scroll to discover"><span>Scroll</span><i></i></a>
+</section>
+
+<!-- MANIFESTO / DISCOVER -->
+<section class="manifesto" id="discover">
+  <div class="wrap">
+    <p class="eyebrow reveal">The World Is Yours To Feel</p>
+    <h2 class="display split-lines manifesto__title">A travel house for people who remember places by <em>how they felt</em>, not where they stood.</h2>
+    <div class="manifesto__cols">
+      <p class="reveal">We design journeys around a single question: what do you want to feel? Quiet. Awe. Wonder. Warmth. Then we build the route, the rooms and the right people to make it real.</p>
+      <ul class="stats reveal" aria-label="Wander in numbers (illustrative)">
+        <li><b data-count="48">48</b><span>Destinations, hand chosen</span></li>
+        <li><b data-count="12">12</b><span>Years of field notes</span></li>
+        <li><b data-count="1">1</b><span>Concierge, always yours</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow reveal">Destination discovery</p>
+      <h2 class="display split-lines">Where Will You <em>Go Next?</em></h2>
+      <p class="section-head__sub reveal">Six places. Six feelings. Select one to step inside.</p>
+    </header>
+  </div>
+  <div class="dest-grid" id="dest-grid"></div>
+  <p class="note wrap">Prices shown are <strong>illustrative starting points</strong> for a demonstration, not live rates or offers.</p>
+</section>
+
+<!-- WORLD MAP -->
+<section class="atlas" id="atlas">
+  <div class="atlas__inner wrap">
+    <header class="atlas__head">
+      <p class="eyebrow">Interactive atlas</p>
+      <h2 class="display">Turn the world. <em>Draw your route.</em></h2>
+      <p class="atlas__help">Drag to spin. Select a marker, or choose a place below. Add places to draw a route between them.</p>
+    </header>
+    <div class="atlas__stage">
+      <div class="atlas__globe" id="atlas-globe">
+        <canvas id="atlas-canvas" aria-label="Interactive 3D globe with destination markers" role="img"></canvas>
+        <div class="atlas__labels" id="atlas-labels" aria-hidden="true"></div>
+        <div class="atlas__fallback" id="atlas-fallback" hidden>3D globe is unavailable on this device. Use the list to explore.</div>
+        <button class="atlas__reset" id="atlas-reset" type="button">Reset view</button>
+      </div>
+      <aside class="atlas__panel" id="atlas-panel" aria-live="polite">
+        <div class="atlas__panel-empty" id="atlas-empty">
+          <p class="eyebrow">Select a destination</p>
+          <p>Six markers glow on the globe. Choose one to fly there.</p>
+        </div>
+        <div class="atlas__panel-body" id="atlas-body" hidden>
+          <div class="atlas__photo"><img id="atlas-photo" src="" alt="" loading="lazy" width="640" height="420"></div>
+          <p class="atlas__country" id="atlas-country"></p>
+          <h3 class="atlas__name" id="atlas-name"></h3>
+          <p class="atlas__desc" id="atlas-desc"></p>
+          <ul class="atlas__exp" id="atlas-exp"></ul>
+          <div class="atlas__actions">
+            <button class="btn btn--gold btn--sm" id="atlas-explore" type="button">Explore destination</button>
+            <button class="btn btn--ghost btn--sm" id="atlas-route" type="button">Add to route</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="atlas__bar">
+      <ul class="atlas__chips" id="atlas-chips" aria-label="Destinations"></ul>
+      <div class="atlas__route"><p><span class="eyebrow">Your route</span> <span id="atlas-route-text">No stops yet</span></p><button class="link-btn" id="atlas-clear" type="button">Clear</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE EXPERIENCES -->
+<section class="experiences" id="experiences">
+  <div class="wrap exp-intro">
+    <p class="eyebrow reveal">Signature experiences</p>
+    <h2 class="display split-lines">Travel Is More Than <em>Arriving.</em></h2>
+  </div>
+
+  <article class="exp exp--island" data-exp>
+    <div class="exp__frame"><img class="exp__img" src="assets/images/maldives.jpg" alt="Aerial view of a tiny Maldivian island ringed by pale sand and turquoise reef" loading="lazy" width="1280" height="730"></div>
+    <div class="exp__text"><p class="exp__no">01</p><h3>Private Island <em>Escapes</em></h3><p>One island. One reef. Nobody else on the horizon. Arrive by seaplane, wake to water the colour of glass.</p><p class="exp__meta">Maldives &nbsp;·&nbsp; 4.17° N, 73.50° E</p></div>
+  </article>
+
+  <article class="exp exp--mountain" data-exp>
+    <div class="exp__text"><p class="exp__no">02</p><h3>Mountain <em>Adventures</em></h3><p>First light on a summit you walked to. Quiet huts, long ridgelines, a table set in the snow.</p><p class="exp__meta">Switzerland &nbsp;·&nbsp; 45.98° N, 7.66° E</p></div>
+    <div class="exp__frame exp__frame--arch"><img class="exp__img" src="assets/images/swiss2.jpg" alt="The Matterhorn lit orange at dawn, reflected in a still alpine lake" loading="lazy" width="1280" height="853"></div>
+  </article>
+
+  <article class="exp exp--culture" data-exp>
+    <div class="exp__frame exp__frame--tall"><img class="exp__img" src="assets/images/japan2.jpg" alt="Chureito Pagoda in autumn with Mount Fuji behind it" loading="lazy" width="1920" height="1080"></div>
+    <div class="exp__frame exp__frame--small"><img class="exp__img" src="assets/images/japan3.jpg" alt="A lantern lit street in Kyoto's Gion district at night" loading="lazy" width="1280" height="797"></div>
+    <div class="exp__text"><p class="exp__no">03</p><h3>Cultural <em>Journeys</em></h3><p>Tea with a master, a back street after dark, a temple before the gates open. Culture, with a door held open.</p><p class="exp__meta">Japan &nbsp;·&nbsp; 35.39° N, 138.80° E</p></div>
+  </article>
+
+  <article class="exp exp--wellness" data-exp>
+    <div class="exp__ring"><img class="exp__img" src="assets/images/bali3.jpg" alt="A candlelit pavilion beside an infinity pool in the Balinese jungle at dusk" loading="lazy" width="1280" height="853"></div>
+    <div class="exp__text"><p class="exp__no">04</p><h3>Wellness <em>Retreats</em></h3><p>Slow mornings, warm stone, green silence. Programmes built around rest, not a checklist.</p><p class="exp__meta">Bali &nbsp;·&nbsp; 8.51° S, 115.26° E</p></div>
+  </article>
+
+  <article class="exp exp--stay" data-exp>
+    <div class="exp__frame exp__frame--wide"><img class="exp__img" src="assets/images/santorini2.jpg" alt="A blue domed chapel above the caldera at twilight, Santorini" loading="lazy" width="1280" height="851"></div>
+    <div class="exp__text"><p class="exp__no">05</p><h3>Extraordinary <em>Stays</em></h3><p>A cave suite cut into the cliff. A lighthouse keeper's house. Rooms you will describe for years.</p>
+      <ul class="exp__tags"><li>Cliffside suites</li><li>Private terraces</li><li>Host on call</li></ul>
+      <p class="exp__meta">Santorini &nbsp;·&nbsp; 36.46° N, 25.38° E</p></div>
+  </article>
+</section>
+
+<!-- JOURNEY PLANNER -->
+<section class="planner" id="plan">
+  <div class="wrap planner__grid">
+    <div class="planner__intro">
+      <p class="eyebrow reveal">Journey planner</p>
+      <h2 class="display split-lines">Sketch the trip <em>before you book it.</em></h2>
+      <p class="reveal">Tell us where, when and how you want to feel. We will draw an illustrative journey, with a title, a rhythm and a rough budget.</p>
+      <p class="note">This is a demonstration. It does not check availability, quote live prices or confirm any booking.</p>
+    </div>
+    <form class="planner__form" id="planner-form" novalidate>
+      <div class="field"><label for="pl-dest">Destination</label>
+        <div class="select"><select id="pl-dest" name="dest" required></select></div></div>
+      <div class="field-row">
+        <div class="field"><label for="pl-date">Travel date</label><input type="date" id="pl-date" name="date" required><span class="field__err" id="pl-date-err" role="alert"></span></div>
+        <div class="field"><label for="pl-trav" id="pl-trav-l">Travelers</label>
+          <div class="stepper" role="group" aria-labelledby="pl-trav-l">
+            <button type="button" id="pl-minus" aria-label="Fewer travelers">−</button>
+            <output id="pl-trav" aria-live="polite">2</output>
+            <button type="button" id="pl-plus" aria-label="More travelers">+</button>
+          </div></div>
+      </div>
+      <fieldset class="field"><legend>Experience</legend>
+        <div class="chips" id="pl-exp"></div></fieldset>
+      <fieldset class="field"><legend>Budget range <span class="hint">(per person, illustrative)</span></legend>
+        <div class="chips" id="pl-budget"></div></fieldset>
+      <p class="planner__live" id="pl-live" aria-live="polite"></p>
+      <button class="btn btn--gold" type="submit" data-magnetic>Create my journey</button>
+    </form>
+  </div>
+  <div class="wrap">
+    <div class="summary" id="pl-summary" hidden tabindex="-1" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story__pin" id="story-pin">
+    <div class="story__stage">
+      <div class="story__layers" id="story-layers"></div>
+      <div class="story__tint" id="story-tint"></div>
+      <div class="story__shade"></div>
+      <div class="story__ui">
+        <header class="story__head"><p class="eyebrow">Our story &nbsp;·&nbsp; A film in five frames</p><h2 class="display">Every Place <em>Has a Story.</em></h2></header>
+        <div class="story__chapter" id="story-chapter">
+          <p class="story__coords" id="story-coords"></p>
+          <h3 class="story__title" id="story-title"></h3>
+          <p class="story__text" id="story-text"></p>
+        </div>
+        <div class="story__progress"><span id="story-no">01</span><i><b id="story-bar"></b></i><span>05</span></div>
+        <p class="story__credit">Iceland. A single week, five frames.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURATED JOURNEYS -->
+<section class="journeys" id="journeys">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow reveal">Curated journeys</p>
+      <h2 class="display split-lines">Three ways to <em>begin.</em></h2>
+      <p class="section-head__sub reveal">Choose up to three to compare side by side.</p>
+    </header>
+    <div class="pk-grid" id="pk-grid"></div>
+    <div class="compare" id="compare" aria-live="polite">
+      <p class="compare__empty" id="compare-empty">Tick "Compare" on two or more journeys to see them side by side.</p>
+      <div class="compare__table-wrap" id="compare-wrap" hidden></div>
+    </div>
+    <p class="note">All journeys and prices are illustrative, per person, double occupancy. Not an offer.</p>
+  </div>
+</section>
+
+<!-- WHY WANDER -->
+<section class="why" id="why">
+  <div class="wrap why__grid">
+    <div class="why__lead">
+      <p class="eyebrow reveal">Why Wander</p>
+      <h2 class="display split-lines">Designed around the way you want <em>to feel.</em></h2>
+      <div class="why__art" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="why__compass"><circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width=".6"/><circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 8"/><circle cx="200" cy="200" r="100" fill="none" stroke="currentColor" stroke-width=".6"/><g class="why__needle"><path d="M200 40 L214 200 L200 360 L186 200Z" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M200 40 L214 200 L186 200Z" fill="currentColor" opacity=".7"/></g><path class="why__route" d="M60 300 C120 120 220 340 340 90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6"/><circle cx="60" cy="300" r="4" fill="currentColor"/><circle cx="340" cy="90" r="4" fill="currentColor"/></svg>
+      </div>
+    </div>
+    <ol class="why__list">
+      <li class="why__item"><span class="why__n">i</span><h3>Curated itineraries</h3><p>Every day has a point of view. Fewer stops, deeper ones, with room left to wander.</p></li>
+      <li class="why__item"><span class="why__n">ii</span><h3>Carefully selected stays</h3><p>Small, honest, beautifully placed. We visit before we recommend.</p></li>
+      <li class="why__item"><span class="why__n">iii</span><h3>Local experiences</h3><p>Guides, makers and cooks who live where you are going, introduced by name.</p></li>
+      <li class="why__item"><span class="why__n">iv</span><h3>Dedicated travel support</h3><p>One human on call, in your time zone, from the first idea to the flight home.</p></li>
+      <li class="why__item"><span class="why__n">v</span><h3>Personalized journeys</h3><p>No catalogue trips. Each route begins blank and ends yours.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="journal" id="journal">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow reveal">The Wander Journal</p>
+      <h2 class="display split-lines">Stories from <em>the road.</em></h2>
+    </header>
+    <div class="jr-grid" id="jr-grid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="voices" id="voices">
+  <div class="wrap voices__wrap">
+    <p class="eyebrow">Fictional traveller stories</p>
+    <div class="voices__slider" id="voices-slider" role="region" aria-roledescription="carousel" aria-label="Traveller stories">
+      <div class="voices__track" id="voices-track"></div>
+    </div>
+    <div class="voices__ctrl">
+      <button type="button" id="v-prev" aria-label="Previous story">←</button>
+      <div class="voices__dots" id="v-dots"></div>
+      <button type="button" id="v-next" aria-label="Next story">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="finale" id="finale">
+  <div class="finale__media" aria-hidden="true"><img src="assets/images/patagonia.jpg" alt="" loading="lazy" width="1920" height="1440"></div>
+  <div class="finale__shade" aria-hidden="true"></div>
+  <div class="finale__content">
+    <p class="eyebrow">Patagonia, first light</p>
+    <h2 class="display finale__title split-lines">THE WORLD IS<br><em>WAITING FOR YOU.</em></h2>
+    <a class="btn btn--gold btn--lg" href="#plan" data-magnetic>Start your journey</a>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <p class="logo logo--lg">WANDER</p>
+      <p>A fictional luxury travel house. The world is yours to feel.</p>
+      <form class="newsletter" id="newsletter" novalidate>
+        <label for="nl-email">Letters from the road</label>
+        <div class="newsletter__row"><input type="email" id="nl-email" name="email" placeholder="you@example.com" autocomplete="email" required><button type="submit" class="btn btn--gold btn--sm">Subscribe</button></div>
+        <p class="newsletter__msg" id="nl-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <nav class="footer__col" aria-label="Destinations"><h4>Destinations</h4>
+      <a href="#destinations" data-open-dest="maldives">Maldives</a><a href="#destinations" data-open-dest="switzerland">Switzerland</a><a href="#destinations" data-open-dest="japan">Japan</a><a href="#destinations" data-open-dest="santorini">Santorini</a><a href="#destinations" data-open-dest="bali">Bali</a><a href="#destinations" data-open-dest="iceland">Iceland</a></nav>
+    <nav class="footer__col" aria-label="Experiences"><h4>Experiences</h4>
+      <a href="#experiences">Private islands</a><a href="#experiences">Mountains</a><a href="#experiences">Cultural</a><a href="#experiences">Wellness</a><a href="#experiences">Stays</a></nav>
+    <nav class="footer__col" aria-label="Company"><h4>Wander</h4>
+      <a href="#story">About</a><a href="#journal">Journal</a><a href="#plan">Contact</a><a href="#why">Why Wander</a></nav>
+    <div class="footer__col"><h4>Social</h4>
+      <a href="#" data-noop>Instagram</a><a href="#" data-noop>Pinterest</a><a href="#" data-noop>YouTube</a><a href="#" data-noop>LinkedIn</a></div>
+  </div>
+  <div class="wrap footer__legal">
+    <p>© 2026 Wander (fictional brand). This website is a design demonstration. Journeys, prices, testimonials and offers are illustrative and cannot be booked. No flight prices or hotel availability are shown or implied.</p>
+    <p><a href="#" data-open-legal="privacy">Privacy</a> &nbsp;·&nbsp; <a href="#" data-open-legal="terms">Terms</a> &nbsp;·&nbsp; <a href="#" data-open-legal="credits">Photo credits</a></p>
+  </div>
+  <p class="footer__word" aria-hidden="true">WANDER</p>
+</footer>
+
+<!-- OVERLAY (shared: destination, journey, article, legal) -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ov-title">
+  <div class="overlay__scrim" data-close></div>
+  <div class="overlay__panel" id="ov-panel" tabindex="-1">
+    <button class="overlay__close" type="button" data-close aria-label="Close"><span></span><span></span></button>
+    <div class="overlay__body" id="ov-body"></div>
+  </div>
+</div>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<noscript><style>.intro{display:none}body{overflow:auto}</style></noscript>
+</body>
+</html>

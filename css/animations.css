@@ -1,0 +1,10 @@
+/* WANDER: CSS-driven motion and reduced-motion handling */
+.why__needle{transform-origin:200px 200px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .scroll-ind i::after{animation:none}
+  .dest__img{transform:none}
+  .dest__loc{opacity:1;transform:none}
+  .dest__cta{max-height:30px;opacity:1;transform:none;margin-top:8px}
+  .intro{display:none}
+}
